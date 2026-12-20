@@ -120,6 +120,8 @@ def solve(maze):
     sr, sc = divmod(s, stride)
     er, ec = divmod(e, stride)
     manhattan = abs(sr - er) + abs(sc - ec)
+    if manhattan == 1:
+        return 1
     walls = maze.count(b"#")
     if not walls:
         return manhattan
